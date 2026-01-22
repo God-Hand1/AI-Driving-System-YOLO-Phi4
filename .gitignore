@@ -1,0 +1,114 @@
+# AI Autonomous Vehicle Vision System - Git Ignore
+
+# Environment Variables (CRITICAL - Never commit)
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# YOLO Models (large files)
+*.pt
+*.pth
+*.weights
+*.onnx
+
+# Test and Development Files
+test_*.py
+verify_*.py
+validate_*.py
+demo_*.py
+run_*_tests.py
+*_COMPLETE.md
+*_SUMMARY.md
+TASK_*.md
+IMPLEMENTATION_*.md
+PRODUCTION_IMPROVEMENTS.md
+DEEP_SCAN_RESULTS.md
+PRODUCTION_READY_SUMMARY.md
+QUICK_START_PRODUCTION.md
+SYSTEM_WORKING.md
+apply_production_improvements.sh
+
+# Temporary Files
+*.tmp
+*.bak
+*.swp
+.cache/
+
+# OS Files
+Thumbs.db
+.DS_Store
+
+# Coverage Reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# Pytest
+.pytest_cache/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Data Files (if any)
+data/
+*.csv
+*.json
+*.pkl
+*.pickle
+
+# Arduino Build Files
+*.hex
+*.elf
+*.map
