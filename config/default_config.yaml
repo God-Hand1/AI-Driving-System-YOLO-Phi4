@@ -1,0 +1,45 @@
+# AI Autonomous Vehicle Vision System - Default Configuration
+
+# Camera Configuration
+camera:
+  device_id: 0              # Camera device ID (0 for default camera)
+  buffer_size: 10           # Maximum number of frames to buffer
+  reconnect_interval: 5.0   # Seconds between reconnection attempts
+  max_reconnect_attempts: 10  # Maximum reconnection attempts (0 = infinite)
+  frame_timeout: 1.0        # Timeout for frame capture in seconds
+
+# YOLO Object Detection Configuration
+yolo:
+  model_path: "yolov8n.pt"  # Path to YOLO model file
+  safety_buffer_pixels: 150 # Minimum safe distance in pixels
+  confidence_threshold: 0.5 # Minimum confidence for detections (0.0 to 1.0)
+
+# Phi-4 Cloud Reasoning Configuration
+phi4:
+  api_key: "${NVIDIA_API_KEY}"  # Set via environment variable: export NVIDIA_API_KEY="your-key-here"
+  api_endpoint: "https://integrate.api.nvidia.com/v1/chat/completions"
+  timeout_seconds: 5            # Request timeout in seconds
+  frame_interval: 10            # Process every Nth frame
+  max_retries: 3                # Maximum retry attempts for transient failures
+  retry_delay: 2.0              # Initial retry delay in seconds (exponential backoff)
+  circuit_breaker_threshold: 5  # Failures before circuit breaker opens
+  circuit_breaker_timeout: 60   # Seconds before circuit breaker resets
+
+# Hardware Communication Configuration
+hardware:
+  serial_port: "/dev/ttyUSB0"  # Serial port name (Linux: /dev/ttyUSB0, Windows: COM3)
+  baud_rate: 9600              # Serial communication baud rate
+  command_timeout: 0.5         # Timeout for command acknowledgment in seconds
+  test_mode: true              # Set to true to run without hardware (simulation mode)
+
+# System Configuration
+system:
+  command_timeout_seconds: 2.0           # Timeout for command staleness
+  log_file: "logs/vision_system.log"     # Path to log file
+  log_max_bytes: 10485760                # Maximum log file size (10MB)
+  log_backup_count: 5                    # Number of backup log files to keep
+  test_mode: true                        # Run in test mode (no hardware required)
+  enable_metrics: true                   # Enable performance metrics collection
+  metrics_interval: 10.0                 # Seconds between metrics logging
+  watchdog_interval: 5.0                 # Seconds between thread health checks
+  structured_logging: false              # Use JSON structured logging (for production)

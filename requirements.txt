@@ -1,0 +1,25 @@
+# AI Autonomous Vehicle Vision System - Dependencies
+
+# Computer Vision and Object Detection
+ultralytics>=8.0.0        # YOLOv8/v11 for object detection
+opencv-python>=4.8.0      # OpenCV for image processing
+
+# API Communication
+requests>=2.31.0          # HTTP client for NVIDIA NIM API
+
+# Hardware Communication
+pyserial>=3.5             # Serial communication with Arduino
+
+# Configuration Management
+pyyaml>=6.0               # YAML configuration file parsing
+
+# Testing
+hypothesis>=6.92.0        # Property-based testing framework
+pytest>=7.4.0             # Unit testing framework
+pytest-cov>=4.1.0         # Test coverage reporting
+
+# Type Checking (optional but recommended)
+mypy>=1.7.0               # Static type checker
+
+# Development Tools
+numpy>=1.24.0             # Array operations (required by OpenCV)
